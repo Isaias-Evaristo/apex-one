@@ -1,5 +1,5 @@
 import 'package:apex_one/core/theme/app_colors.dart';
-import 'package:apex_one/features/home/presentation/home_screen.dart';
+import 'package:apex_one/features/splash/presentation/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ApexOneApp extends StatelessWidget {
@@ -14,7 +14,7 @@ class ApexOneApp extends StatelessWidget {
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
       ),
-      home: const HomeScreen(),
+      home: const SplashScreen(),
     );
   }
 }
