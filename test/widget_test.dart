@@ -1,6 +1,5 @@
+import 'package:apex_one/app/apex_one_app.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:apex_one/main.dart';
 
 void main() {
   testWidgets('exibe a identidade do Apex One', (WidgetTester tester) async {
