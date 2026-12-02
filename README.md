@@ -46,5 +46,5 @@ Criar uma interface inspirada em aplicativos de carteiras digitais e conectá-la
 
 
 
-Este é um projeto educacional. Todos os dados financeiros e cartões utilizados serão fictícios.
+Este é um projeto de portfólio. Todos os dados financeiros e cartões utilizados serão fictícios.
 
