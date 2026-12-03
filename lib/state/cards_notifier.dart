@@ -1,6 +1,6 @@
 import 'package:apex_one/core/theme/app_colors.dart';
 import 'package:apex_one/models/card_model.dart';
-import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CardsNotifier extends ValueNotifier<List<CardModel>> {
   CardsNotifier()
@@ -43,7 +43,35 @@ class CardsNotifier extends ValueNotifier<List<CardModel>> {
         ),
       ]);
 
+  static const List<Color> _cardColors = [
+    AppColors.accent,
+    AppColors.cardPine,
+    AppColors.cardCopper,
+    AppColors.cardPlum,
+    AppColors.cardSlate,
+  ];
+
   void addCard(CardModel card) {
-    value = List<CardModel>.unmodifiable([...value, card]);
+    final usedColors = value.map((currentCard) {
+      return currentCard.color;
+    }).toSet();
+
+    final selectedColor = usedColors.contains(card.color)
+        ? _firstAvailableColor(usedColors)
+        : card.color;
+
+    final newCard = card.copyWith(color: selectedColor);
+
+    value = List<CardModel>.unmodifiable([...value, newCard]);
+  }
+
+  Color _firstAvailableColor(Set<Color> usedColors) {
+    for (final color in _cardColors) {
+      if (!usedColors.contains(color)) {
+        return color;
+      }
+    }
+
+    return _cardColors[value.length % _cardColors.length];
   }
 }

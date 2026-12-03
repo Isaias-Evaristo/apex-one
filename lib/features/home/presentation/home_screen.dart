@@ -1,5 +1,6 @@
 import 'package:apex_one/core/theme/app_colors.dart';
 import 'package:apex_one/core/widgets/apex_one_logo.dart';
+import 'package:apex_one/features/cards/presentation/widgets/add_card_bottom_sheet.dart';
 import 'package:apex_one/features/home/presentation/widgets/card_stack.dart';
 import 'package:apex_one/features/home/presentation/widgets/expense_list.dart';
 import 'package:apex_one/features/home/presentation/widgets/floating_nav_bar.dart';
@@ -17,14 +18,20 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final CardsNotifier _cardsNotifier = CardsNotifier();
 
-  void _showAddCardMessage() {
+  Future<void> _openAddCardSheet() async {
+    final card = await showAddCardBottomSheet(context);
+
+    if (!mounted || card == null) {
+      return;
+    }
+
+    _cardsNotifier.addCard(card);
+
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: const Text(
-            'O cadastro de cartões será liberado na Etapa 7.',
-          ),
+          content: Text('Cartão final ${card.last4} adicionado com sucesso.'),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
           backgroundColor: AppColors.ink,
@@ -75,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(height: 24),
                     CardStack(
                       cardsNotifier: _cardsNotifier,
-                      onAddCard: _showAddCardMessage,
+                      onAddCard: _openAddCardSheet,
                     ),
                     const SizedBox(height: 28),
                     const Text(
