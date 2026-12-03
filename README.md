@@ -1,40 +1,72 @@
 ﻿# Apex One
 
-Aplicativo de carteira digital para Android e iOS, desenvolvido com Flutter como projeto de estudo e portfólio.
+Aplicativo multiplataforma de carteira digital desenvolvido com Flutter e Dart.
 
-O projeto utiliza uma identidade visual própria inspirada na pega, um pássaro inteligente conhecido por guardar objetos valiosos. A interface prioriza uma experiência elegante, calma e organizada.
-
-## Objetivo
-
-Criar uma carteira digital multiplataforma com identidade própria, dados financeiros demonstrativos e uma futura integração com uma API desenvolvida para o projeto.
+O Apex One apresenta uma experiência financeira clara e organizada, com identidade visual própria inspirada na pega — um pássaro inteligente conhecido por guardar objetos valiosos.
 
 A interface é projetada com prioridade visual para iOS, mantendo compatibilidade com Android e Web.
 
+## Estado atual
+
+O fluxo principal da interface está concluído e funcionando:
+
+**Splash → Home → Adicionar cartão → Validação → Carregamento → Novo cartão na pilha**
+
 ## Funcionalidades implementadas
 
-- Exibir uma tela de abertura animada.
-- Exibir uma saudação para o cliente fictício Isaias Evaristo.
-- Exibir saldo, cartão virtual e despesas fictícias.
-- Exibir ações rápidas da carteira digital.
-- Exibir uma barra de navegação inferior.
-- Adaptar a interface para diferentes tamanhos de tela.
-- Executar uma prévia Web dentro de dispositivos iPhone no Blisk.
+- Tela de abertura com animação de pouso do símbolo.
+- Transição suave entre Splash e Home.
+- Identidade visual Pega Noturna.
+- Logo próprio desenhado com `CustomPaint`.
+- Saudação personalizada.
+- Saldo e cartão virtual em reais.
+- Pilha animada com até quatro cartões visíveis.
+- Cadastro de novos cartões.
+- Formatação automática do número do cartão.
+- Formatação automática da validade.
+- Validação do número, validade e CVV.
+- Identificação visual da bandeira VISA.
+- Simulação de carregamento durante o cadastro.
+- Ações rápidas com feedback visual.
+- Lista reativa com onze despesas fictícias.
+- Cores próprias para cada categoria de despesa.
+- Barra de navegação flutuante e animada.
+- Estados vazios para cartões e despesas.
+- Layout adaptado para diferentes tamanhos de tela.
+- Prévia Web em dispositivos iPhone pelo Blisk.
+- Testes automatizados do fluxo principal.
 
-## Funcionalidades planejadas
+## Arquitetura
 
-- Exibir uma pilha de cartões virtuais.
-- Adicionar novos cartões fictícios.
-- Validar os dados informados no cartão.
-- Exibir uma lista completa de despesas.
-- Adicionar microanimações e interações.
-- Conectar o aplicativo a uma API própria.
-- Persistir os dados em um banco de dados.
+O código está organizado por responsabilidades:
 
-## Tecnologias planejadas
+```text
+lib/
+├── app/
+├── core/
+│   ├── theme/
+│   └── widgets/
+├── features/
+│   ├── cards/
+│   ├── home/
+│   └── splash/
+├── models/
+├── state/
+├── utils/
+└── main.dart
+```
 
-- Flutter e Dart para o aplicativo.
-- Java para a API.
-- Banco de dados a definir.
+A aplicação utiliza `ValueNotifier` e `ValueListenableBuilder` para atualizar cartões e despesas sem dependências externas.
+
+## Próximas evoluções
+
+- Criar uma API própria em Java.
+- Definir e integrar um banco de dados.
+- Persistir cartões e despesas.
+- Criar autenticação de usuários.
+- Implementar as telas de cartões, análises e perfil.
+- Validar a compilação nativa em um Mac com Xcode.
+- Preparar publicação para Android e iOS.
 
 ## Tecnologias e ferramentas
 
@@ -49,15 +81,41 @@ A interface é projetada com prioridade visual para iOS, mantendo compatibilidad
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
-## Identidade visual
+## Como executar
 
-A identidade Pega Noturna utiliza uma paleta própria formada por tons de obsidiana, verde iridescente, pérola quente, cobre, ameixa, ardósia e dourado.
+Baixe as dependências padrão:
 
-O símbolo do pássaro foi desenvolvido diretamente em Flutter com `CustomPaint`, sem imagens ou pacotes externos.
+```powershell
+flutter pub get
+```
 
-## Validação do projeto
+Verifique os dispositivos disponíveis:
 
-Antes de cada atualização, o projeto é verificado com:
+```powershell
+flutter devices
+```
+
+Execute em um dispositivo conectado:
+
+```powershell
+flutter run
+```
+
+Para iniciar a versão Web em uma porta fixa:
+
+```powershell
+flutter run -d web-server --web-port 8080
+```
+
+Depois acesse no navegador ou no Blisk:
+
+```text
+http://localhost:8080
+```
+
+## Qualidade do código
+
+O projeto é verificado antes de cada atualização:
 
 ```powershell
 dart format lib test
@@ -69,13 +127,13 @@ flutter test
 
 - iOS como prioridade visual.
 - Android como plataforma móvel compatível.
-- Web como ambiente de visualização e demonstração no Windows.
+- Web como ambiente de demonstração no Windows.
 
-A compilação e validação nativa para iOS exigirão um computador Mac com Xcode. Durante o desenvolvimento no Windows, a versão Web pode ser visualizada dentro de uma moldura de iPhone no Blisk.
+A compilação nativa para iOS exige macOS e Xcode. No Windows, a versão Web pode ser visualizada dentro de uma moldura de iPhone pelo Blisk.
 
-## Observação
+## Dados demonstrativos
 
-Este é um projeto de portfólio. Todos os nomes, dados financeiros, saldos, cartões e despesas apresentados são fictícios.
+Todos os nomes, saldos, cartões e despesas apresentados no aplicativo são fictícios e utilizados exclusivamente para demonstrar o funcionamento da interface.
 
 ## Contato
 
