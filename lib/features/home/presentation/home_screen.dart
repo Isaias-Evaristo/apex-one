@@ -1,9 +1,43 @@
 import 'package:apex_one/core/theme/app_colors.dart';
 import 'package:apex_one/core/widgets/apex_one_logo.dart';
+import 'package:apex_one/features/home/presentation/widgets/card_stack.dart';
+import 'package:apex_one/features/home/presentation/widgets/quick_actions.dart';
+import 'package:apex_one/state/cards_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final CardsNotifier _cardsNotifier = CardsNotifier();
+
+  void _showAddCardMessage() {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text(
+            'O cadastro de cartões será liberado na Etapa 7.',
+          ),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 2),
+          backgroundColor: AppColors.ink,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      );
+  }
+
+  @override
+  void dispose() {
+    _cardsNotifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +51,10 @@ class HomeScreen extends StatelessWidget {
             children: [
               const _Header(),
               const SizedBox(height: 24),
-              const _BalanceCard(),
+              CardStack(
+                cardsNotifier: _cardsNotifier,
+                onAddCard: _showAddCardMessage,
+              ),
               const SizedBox(height: 28),
               const Text(
                 'Acesso rápido',
@@ -28,34 +65,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              const Row(
-                children: [
-                  Expanded(
-                    child: _QuickAction(
-                      icon: Icons.north_east_rounded,
-                      label: 'Transferir',
-                    ),
-                  ),
-                  Expanded(
-                    child: _QuickAction(
-                      icon: Icons.receipt_long_rounded,
-                      label: 'Pagar',
-                    ),
-                  ),
-                  Expanded(
-                    child: _QuickAction(
-                      icon: Icons.south_west_rounded,
-                      label: 'Depositar',
-                    ),
-                  ),
-                  Expanded(
-                    child: _QuickAction(
-                      icon: Icons.grid_view_rounded,
-                      label: 'Mais',
-                    ),
-                  ),
-                ],
-              ),
+              const QuickActions(),
               const SizedBox(height: 30),
               Row(
                 children: [
@@ -146,139 +156,6 @@ class _Header extends StatelessWidget {
               color: AppColors.white,
               fontWeight: FontWeight.w700,
             ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _BalanceCard extends StatelessWidget {
-  const _BalanceCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.ink, AppColors.cardPine, AppColors.accent],
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 30,
-            offset: Offset(0, 16),
-          ),
-        ],
-      ),
-      child: const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Saldo disponível',
-                  style: TextStyle(
-                    color: Color(0xFFD6ECE7),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              ApexOneLogo(
-                mode: ApexOneLogoMode.symbol,
-                symbolSize: 28,
-                symbolColor: AppColors.white,
-                accentColor: AppColors.gold,
-              ),
-              SizedBox(width: 12),
-              Icon(Icons.visibility_outlined, color: AppColors.white, size: 20),
-            ],
-          ),
-          SizedBox(height: 10),
-          Text(
-            'R\$ 8.540,20',
-            style: TextStyle(
-              color: AppColors.white,
-              fontSize: 32,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -1,
-            ),
-          ),
-          SizedBox(height: 32),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '•••• 4821',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.5,
-                  ),
-                ),
-              ),
-              Text(
-                'VIRTUAL',
-                style: TextStyle(
-                  color: Color(0xFFD6ECE7),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 8),
-          Text(
-            'ISAIAS EVARISTO',
-            style: TextStyle(
-              color: Color(0xFFD6ECE7),
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 1.1,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _QuickAction extends StatelessWidget {
-  const _QuickAction({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          width: 52,
-          height: 52,
-          decoration: BoxDecoration(
-            color: AppColors.surfaceSoft,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: Icon(icon, color: AppColors.accent, size: 24),
-        ),
-        const SizedBox(height: 9),
-        Text(
-          label,
-          style: const TextStyle(
-            color: AppColors.ink,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
           ),
         ),
       ],
