@@ -1,4 +1,5 @@
 import 'package:apex_one/core/theme/app_colors.dart';
+import 'package:apex_one/core/widgets/apex_one_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -7,7 +8,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FB),
+      backgroundColor: AppColors.warmPearl,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
@@ -21,7 +22,7 @@ class HomeScreen extends StatelessWidget {
               const Text(
                 'Acesso rápido',
                 style: TextStyle(
-                  color: AppColors.navy,
+                  color: AppColors.ink,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
@@ -62,7 +63,7 @@ class HomeScreen extends StatelessWidget {
                     child: Text(
                       'Despesas recentes',
                       style: TextStyle(
-                        color: AppColors.navy,
+                        color: AppColors.ink,
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                       ),
@@ -114,6 +115,8 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Row(
       children: [
+        ApexOneLogo(mode: ApexOneLogoMode.symbol, symbolSize: 42),
+        SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,14 +124,14 @@ class _Header extends StatelessWidget {
               Text(
                 'Olá, Isaias',
                 style: TextStyle(
-                  color: AppColors.navy,
+                  color: AppColors.ink,
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                 ),
               ),
               SizedBox(height: 4),
               Text(
-                'Bem-vindo ao Apex One',
+                'Seu dinheiro, em boas mãos.',
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
               ),
             ],
@@ -136,7 +139,7 @@ class _Header extends StatelessWidget {
         ),
         CircleAvatar(
           radius: 24,
-          backgroundColor: AppColors.navy,
+          backgroundColor: AppColors.ink,
           child: Text(
             'IE',
             style: TextStyle(
@@ -163,11 +166,11 @@ class _BalanceCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.navy, AppColors.primary],
+          colors: [AppColors.ink, AppColors.cardPine, AppColors.accent],
         ),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x33275EFE),
+            color: AppColors.shadow,
             blurRadius: 30,
             offset: Offset(0, 16),
           ),
@@ -182,12 +185,19 @@ class _BalanceCard extends StatelessWidget {
                 child: Text(
                   'Saldo disponível',
                   style: TextStyle(
-                    color: Color(0xFFCAD7FF),
+                    color: Color(0xFFD6ECE7),
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
+              ApexOneLogo(
+                mode: ApexOneLogoMode.symbol,
+                symbolSize: 28,
+                symbolColor: AppColors.white,
+                accentColor: AppColors.gold,
+              ),
+              SizedBox(width: 12),
               Icon(Icons.visibility_outlined, color: AppColors.white, size: 20),
             ],
           ),
@@ -218,7 +228,7 @@ class _BalanceCard extends StatelessWidget {
               Text(
                 'VIRTUAL',
                 style: TextStyle(
-                  color: Color(0xFFCAD7FF),
+                  color: Color(0xFFD6ECE7),
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.2,
@@ -230,7 +240,7 @@ class _BalanceCard extends StatelessWidget {
           Text(
             'ISAIAS EVARISTO',
             style: TextStyle(
-              color: Color(0xFFCAD7FF),
+              color: Color(0xFFD6ECE7),
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.1,
@@ -256,16 +266,17 @@ class _QuickAction extends StatelessWidget {
           width: 52,
           height: 52,
           decoration: BoxDecoration(
-            color: const Color(0xFFE8EEFF),
+            color: AppColors.surfaceSoft,
             borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppColors.border),
           ),
-          child: Icon(icon, color: AppColors.primary, size: 24),
+          child: Icon(icon, color: AppColors.accent, size: 24),
         ),
         const SizedBox(height: 9),
         Text(
           label,
           style: const TextStyle(
-            color: AppColors.navy,
+            color: AppColors.ink,
             fontSize: 12,
             fontWeight: FontWeight.w600,
           ),
@@ -282,34 +293,41 @@ class _ExpenseList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE5EAF3)),
+        border: Border.all(color: AppColors.border),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0D15191E),
+            blurRadius: 18,
+            offset: Offset(0, 8),
+          ),
+        ],
       ),
       child: const Column(
         children: [
           _ExpenseItem(
             icon: Icons.home_work_rounded,
-            iconColor: Color(0xFF7C5CFC),
-            iconBackground: Color(0xFFF0ECFF),
+            iconColor: AppColors.cardPlum,
+            iconBackground: Color(0xFFF3EAF1),
             title: 'Aluguel',
             date: 'Hoje, 09:30',
             amount: '- R\$ 1.250,00',
           ),
-          Divider(height: 1, indent: 72),
+          Divider(height: 1, indent: 72, color: AppColors.border),
           _ExpenseItem(
             icon: Icons.shopping_bag_rounded,
-            iconColor: Color(0xFFE98732),
-            iconBackground: Color(0xFFFFF0E3),
+            iconColor: AppColors.cardCopper,
+            iconBackground: Color(0xFFFBECE4),
             title: 'Supermercado',
             date: 'Ontem, 18:45',
             amount: '- R\$ 286,40',
           ),
-          Divider(height: 1, indent: 72),
+          Divider(height: 1, indent: 72, color: AppColors.border),
           _ExpenseItem(
             icon: Icons.wifi_rounded,
-            iconColor: Color(0xFF2878D8),
-            iconBackground: Color(0xFFE6F1FF),
+            iconColor: AppColors.cardSlate,
+            iconBackground: Color(0xFFE8EEF1),
             title: 'Internet',
             date: '30 nov., 10:15',
             amount: '- R\$ 99,90',
@@ -360,7 +378,7 @@ class _ExpenseItem extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    color: AppColors.navy,
+                    color: AppColors.ink,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -379,7 +397,7 @@ class _ExpenseItem extends StatelessWidget {
           Text(
             amount,
             style: const TextStyle(
-              color: Color(0xFFD94B52),
+              color: Color(0xFFC94F55),
               fontSize: 13,
               fontWeight: FontWeight.w700,
             ),
