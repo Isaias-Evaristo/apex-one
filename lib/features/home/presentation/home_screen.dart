@@ -1,10 +1,10 @@
 import 'package:apex_one/core/theme/app_colors.dart';
-import 'package:apex_one/core/widgets/apex_one_logo.dart';
 import 'package:apex_one/features/cards/presentation/widgets/add_card_bottom_sheet.dart';
 import 'package:apex_one/features/home/presentation/widgets/card_stack.dart';
 import 'package:apex_one/features/home/presentation/widgets/expense_list.dart';
 import 'package:apex_one/features/home/presentation/widgets/floating_nav_bar.dart';
 import 'package:apex_one/features/home/presentation/widgets/quick_actions.dart';
+import 'package:apex_one/features/splash/presentation/widgets/money_stack_animation.dart';
 import 'package:apex_one/state/cards_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -140,8 +140,8 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Row(
       children: [
-        ApexOneLogo(mode: ApexOneLogoMode.symbol, symbolSize: 42),
-        SizedBox(width: 14),
+        MoneyStackSymbol(width: 48, height: 38),
+        SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

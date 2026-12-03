@@ -60,7 +60,12 @@ class CardsNotifier extends ValueNotifier<List<CardModel>> {
         ? _firstAvailableColor(usedColors)
         : card.color;
 
-    final newCard = card.copyWith(color: selectedColor);
+    final currentBalance = value.isEmpty ? card.balance : value.last.balance;
+
+    final newCard = card.copyWith(
+      color: selectedColor,
+      balance: currentBalance,
+    );
 
     value = List<CardModel>.unmodifiable([...value, newCard]);
   }

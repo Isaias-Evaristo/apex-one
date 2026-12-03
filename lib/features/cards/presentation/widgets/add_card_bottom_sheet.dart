@@ -89,6 +89,12 @@ class _AddCardBottomSheetState extends State<_AddCardBottomSheet> {
       return;
     }
 
+    final cardNumber = _onlyDigits(_cardNumberController.text);
+    final expiry = _expiryController.text;
+    final brand = cardNumber.startsWith('4')
+        ? CardBrand.visa
+        : CardBrand.unknown;
+
     setState(() {
       _submitting = true;
     });
@@ -101,16 +107,14 @@ class _AddCardBottomSheetState extends State<_AddCardBottomSheet> {
       return;
     }
 
-    final cardNumber = _onlyDigits(_cardNumberController.text);
-
     final card = CardModel(
       id: 'card-${DateTime.now().microsecondsSinceEpoch}',
       holderName: 'ISAIAS EVARISTO',
       last4: cardNumber.substring(cardNumber.length - 4),
       balance: 0,
-      expiry: _expiryController.text,
+      expiry: expiry,
       color: AppColors.accent,
-      brand: _isVisa ? CardBrand.visa : CardBrand.unknown,
+      brand: brand,
     );
 
     Navigator.of(context).pop(card);

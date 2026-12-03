@@ -2,6 +2,21 @@ import 'package:apex_one/app/apex_one_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+const String _splashSlogan =
+    'Envie, gaste e acompanhe cada cartão —\n'
+    'toda a sua vida financeira em um só lugar.';
+
+Future<void> _finishSplash(WidgetTester tester) async {
+  // Avança todos os quadros da animação de abertura.
+  await tester.pumpAndSettle();
+
+  // Avança a espera de 150 ms feita antes da navegação.
+  await tester.pump(const Duration(milliseconds: 151));
+
+  // Conclui a transição para a Home.
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('abre o painel após a tela de abertura', (
     WidgetTester tester,
@@ -9,32 +24,26 @@ void main() {
     await tester.pumpWidget(const ApexOneApp());
 
     expect(find.text('Apex One'), findsOneWidget);
-    expect(
-      find.text('Seu dinheiro organizado com calma e clareza.'),
-      findsOneWidget,
-    );
-    expect(find.text('Carteira digital demonstrativa'), findsOneWidget);
+    expect(find.text(_splashSlogan), findsOneWidget);
 
-    await tester.pump(const Duration(seconds: 2));
-    await tester.pumpAndSettle();
+    await _finishSplash(tester);
 
     expect(find.text('Olá, Isaias'), findsOneWidget);
     expect(find.text('Seu dinheiro, em boas mãos.'), findsOneWidget);
     expect(find.text('R\$ 8.540,20'), findsOneWidget);
     expect(find.text('Despesas recentes'), findsOneWidget);
-    expect(
-      find.text('Seu dinheiro organizado com calma e clareza.'),
-      findsNothing,
-    );
+    expect(find.text('Apex One'), findsNothing);
+    expect(find.text(_splashSlogan), findsNothing);
   });
 
-  testWidgets('adiciona um novo cartão na frente da pilha', (
+  testWidgets('adiciona um novo cartão mantendo o saldo anterior', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const ApexOneApp());
 
-    await tester.pump(const Duration(seconds: 2));
-    await tester.pumpAndSettle();
+    await _finishSplash(tester);
+
+    expect(find.text('R\$ 8.540,20'), findsOneWidget);
 
     await tester.tap(find.text('+ Adicionar'));
     await tester.pumpAndSettle();
@@ -65,6 +74,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('•••• 1111'), findsOneWidget);
+    expect(find.text('R\$ 8.540,20'), findsOneWidget);
+    expect(find.text('R\$ 0,00'), findsNothing);
     expect(
       find.text('Cartão final 1111 adicionado com sucesso.'),
       findsOneWidget,

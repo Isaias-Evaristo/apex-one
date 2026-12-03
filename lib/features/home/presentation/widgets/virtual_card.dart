@@ -1,5 +1,4 @@
 import 'package:apex_one/core/theme/app_colors.dart';
-import 'package:apex_one/core/widgets/apex_one_logo.dart';
 import 'package:apex_one/models/card_model.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -105,13 +104,6 @@ class _CompleteCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const ApexOneLogo(
-                mode: ApexOneLogoMode.symbol,
-                symbolSize: 30,
-                symbolColor: AppColors.white,
-                accentColor: AppColors.gold,
-              ),
-              const SizedBox(width: 10),
               Text(
                 _brandName(card.brand),
                 style: const TextStyle(
