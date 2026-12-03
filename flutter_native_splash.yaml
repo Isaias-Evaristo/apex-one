@@ -1,0 +1,15 @@
+flutter_native_splash:
+  color: "#FAFAFC"
+  image: assets/icon/magpie_icon_foreground.png
+
+  android: true
+  ios: false
+  web: false
+
+  android_gravity: center
+  fullscreen: false
+
+  android_12:
+    color: "#FAFAFC"
+    image: assets/icon/magpie_icon_foreground.png
+    icon_background_color: "#FAFAFC"
