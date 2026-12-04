@@ -2,7 +2,7 @@
 
 Aplicativo multiplataforma de carteira digital desenvolvido com Flutter e Dart.
 
-O Apex One apresenta uma experiência financeira clara e organizada, com identidade visual própria inspirada na pega — um pássaro inteligente conhecido por guardar objetos valiosos.
+O Apex One apresenta uma experiência financeira clara e organizada, com identidade visual própria representada por uma pilha de cédulas — símbolo de organização, segurança e controle financeiro.
 
 A interface é projetada com prioridade visual para iOS, mantendo compatibilidade com Android e Web.
 
@@ -12,12 +12,19 @@ O fluxo principal da interface está concluído e funcionando:
 
 **Splash → Home → Adicionar cartão → Validação → Carregamento → Novo cartão na pilha**
 
+## Demonstração
+
+<p align="center">
+  <img src="docs/demo/apex-one-demonstracao.gif" alt="Demonstração do aplicativo Apex One" width="385">
+</p>
+
 ## Funcionalidades implementadas
 
-- Tela de abertura com animação de pouso do símbolo.
+- Tela de abertura com notas caindo e formando uma pilha.
 - Transição suave entre Splash e Home.
-- Identidade visual Pega Noturna.
-- Logo próprio desenhado com `CustomPaint`.
+- Identidade visual própria do Apex One.
+- Símbolo desenhado diretamente em Flutter com `CustomPaint`.
+- Ícone e tela de abertura nativa no Android.
 - Saudação personalizada.
 - Saldo e cartão virtual em reais.
 - Pilha animada com até quatro cartões visíveis.
@@ -27,6 +34,7 @@ O fluxo principal da interface está concluído e funcionando:
 - Validação do número, validade e CVV.
 - Identificação visual da bandeira VISA.
 - Simulação de carregamento durante o cadastro.
+- Preservação do saldo ao adicionar um novo cartão.
 - Ações rápidas com feedback visual.
 - Lista reativa com onze despesas fictícias.
 - Cores próprias para cada categoria de despesa.
@@ -52,11 +60,12 @@ lib/
 │   └── splash/
 ├── models/
 ├── state/
+├── tools/
 ├── utils/
 └── main.dart
 ```
 
-A aplicação utiliza `ValueNotifier` e `ValueListenableBuilder` para atualizar cartões e despesas sem dependências externas.
+A aplicação utiliza `ValueNotifier` e `ValueListenableBuilder` para atualizar cartões e despesas sem dependências externas de gerenciamento de estado.
 
 ## Próximas evoluções
 
@@ -66,7 +75,7 @@ A aplicação utiliza `ValueNotifier` e `ValueListenableBuilder` para atualizar 
 - Criar autenticação de usuários.
 - Implementar as telas de cartões, análises e perfil.
 - Validar a compilação nativa em um Mac com Xcode.
-- Preparar publicação para Android e iOS.
+- Preparar a publicação para Android e iOS.
 
 ## Tecnologias e ferramentas
 
